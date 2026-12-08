@@ -81,7 +81,7 @@ header{padding-right:48px!important}
 <button id="secret" tabindex="-1" aria-label="Déverrouillage formateur"></button>
 <div id="bar"><i></i></div><nav></nav><main></main>
 <footer><button class="btn" id="prev">◀ Précédent</button>
-<div class="audio"><button id="play">▶ Lecture</button><button id="mute">Son : oui</button><div id="vx" role="group" aria-label="Choix de la voix off"><button data-v="F">Voix femme</button><button data-v="H">Voix homme</button></div><div id="line"></div><button id="trb">Transcription</button></div>
+<div class="audio"><button id="play">▶ Lecture</button><button id="mute">Son : oui</button><div id="vx" role="group" aria-label="Choix de la voix off"><button data-v="F">LAURE</button><button data-v="H">JEROME</button></div><div id="line"></div><button id="trb">Transcription</button></div>
 <button class="btn" id="next">Suivant ▶</button></footer>
 <div id="tr"></div>
 </div>
@@ -152,10 +152,10 @@ function guide(s){const li=(c,t,x='')=>`<li><span class="key${x}">${c}</span><di
  li('Suivant ▶','Passer à la suite. Le cadenas 🔒 reste affiché tant que la voix off ou la vidéo n’est pas terminée.',' o')+
  li('❚❚ Pause · ▶ Lecture','Mettre la voix off en pause, la reprendre ou la réécouter.')+
  li('Son : oui / non','Couper ou remettre le son.')+
- li('Voix femme / homme','Changer de voix à tout moment.')+
+ li('LAURE / JEROME','Changer de voix à tout moment.')+
  li('Transcription','Afficher le texte lu par la voix off.')+
  li('Onglets du haut','Revenir à un chapitre déjà ouvert ; les suivants se débloquent au fil du module.')
- }</ul><div class="choix"><h2>Choisissez votre voix</h2><p>Cliquez pour écouter un extrait, puis sur « Suivant ».</p><button class="voix" data-v="F">Voix femme<span>▶ Écouter un extrait</span></button><button class="voix" data-v="H">Voix homme<span>▶ Écouter un extrait</span></button></div></div>`;
+ }</ul><div class="choix"><h2>Choisissez votre voix</h2><p>Cliquez pour écouter un extrait, puis sur « Suivant ».</p><button class="voix" data-v="F">LAURE<span>▶ Écouter un extrait</span></button><button class="voix" data-v="H">JEROME<span>▶ Écouter un extrait</span></button></div></div>`;
  say(null,null);$('#line').textContent='';$('#tr').innerHTML='<p>Pas de voix off sur cet écran.</p>';
  main.querySelectorAll('.voix').forEach(b=>b.onclick=()=>{setVoice(b.dataset.v);sample()});vxShow()}
 $('#secret').ondblclick=()=>{free=!free;lock();const v=main.querySelector('video');if(v&&v.marks)v.marks();$('#count').textContent=`${free?'🔓 ':''}Écran ${st.i+1} / ${S.length}`};
@@ -176,7 +176,7 @@ function go(i){i=Math.max(0,Math.min(S.length-1,i));const f=open1();if(f>=0&&i>f
  $('#prev').disabled=i===0;
  const head=`<div class="rub">${s.rub}</div><h1>${s.title}</h1>`;
  if(s.type==='guide')guide(s);
- else if(s.type==='intro'){main.innerHTML=head+`<div class="intro"><div style="width:640px"><ul>${s.points.map(p=>`<li ${k()}>${p}</li>`).join('')}</ul></div><div class="fig"><img src="${img('p_def')}" alt="Défroisseur AirStretch"><img src="${img('p_cen')}" alt="Centrale vapeur PSG8300"></div></div><div class="src">Voix femme : synthèse Piper · voix « siwis » (corpus SIWIS, CC BY 4.0)</div>`;say(s.audio,s.voice,s.starts,s.hstarts)}
+ else if(s.type==='intro'){main.innerHTML=head+`<div class="intro"><div style="width:640px"><ul>${s.points.map(p=>`<li ${k()}>${p}</li>`).join('')}</ul></div><div class="fig"><img src="${img('p_def')}" alt="Défroisseur AirStretch"><img src="${img('p_cen')}" alt="Centrale vapeur PSG8300"></div></div><div class="src">LAURE : synthèse Piper · voix « siwis » (corpus SIWIS, CC BY 4.0)</div>`;say(s.audio,s.voice,s.starts,s.hstarts)}
  else if(s.type==='video'){main.innerHTML=`<div class="rub">${s.rub}</div><h1 style="font-size:22px;margin:3px 0 8px">${s.title}</h1><div class="vid"><video controls playsinline preload="metadata" poster="${img(s.poster)}" src="${s.video}"></video><div class="marks">${s.marks.map(m=>`<button data-t="${m[0]}"><b>${mmss(m[0])}</b>${m[1]}</button>`).join('')}</div></div>`;
   say(null,null);$('#line').textContent=st.vid.includes(s.id)?'Vidéo déjà vue : navigation libre.':'Regardez la vidéo en entier pour débloquer « Suivant ».';
   const v=main.querySelector('video'),bs=[...main.querySelectorAll('.marks button')];v.muted=muted;
