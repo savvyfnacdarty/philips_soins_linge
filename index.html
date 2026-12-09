@@ -38,6 +38,7 @@ video{width:800px;height:450px;background:#000;border-radius:8px}
 #fb{margin-top:18px}
 .score{font-size:74px;font-weight:bold;margin:10px 0}.btn{border:0;border-radius:22px;background:#0E2841;color:#fff;font:bold 16px Arial;padding:11px 22px;cursor:pointer}
 .btn:disabled{opacity:.35;cursor:default}
+.dl{position:absolute;left:760px;top:205px;width:440px;background:#f4f6f9;border-left:6px solid #E97132;border-radius:10px;padding:22px 24px}.dl h2{font-size:22px;margin-bottom:6px}.dl p{font-size:16px;margin-bottom:16px;color:#444}.dl a.btn{display:block;text-decoration:none;text-align:center;margin-top:10px;padding:14px 22px}
 footer{background:#0E2841;color:#fff;display:grid;grid-template-columns:150px 1fr 150px;align-items:center;gap:16px;padding:0 20px}
 footer .btn{background:#E97132}
 .audio{display:flex;align-items:center;gap:12px;min-width:0}
@@ -107,7 +108,7 @@ let free=false;
 const done1=x=>x.type==='quiz'?st.ans[x.id]!==undefined&&st.heard.includes(x.id.replace('q','c')):(x.type==='intro'||x.type==='faq')?st.heard.includes(x.id):x.type==='video'?st.vid.includes(x.id):true;
 const reach=()=>{if(free)return S.length-1;const j=S.findIndex(x=>!done1(x));return j<0?S.length-1:j};
 function lock(){const s=S[st.i],need=s.type==='quiz'&&st.ans[s.id]===undefined,wait=!free&&!need&&!done1(s),b=$('#next');
- b.disabled=st.i===S.length-1||need||wait;b.textContent=wait?'🔒 Suivant':'Suivant ▶';b.title=wait?'Disponible à la fin de la '+(s.type==='video'?'vidéo':'voix off'):'';
+ const last=s.type==='result';b.disabled=last?false:(st.i===S.length-1||need||wait);b.textContent=last?'Retour':wait?'🔒 Suivant':'Suivant ▶';b.title=last?'Retourner sur My Academy':wait?'Disponible à la fin de la '+(s.type==='video'?'vidéo':'voix off'):'';
  const m=Math.max(reach(),st.i);document.querySelectorAll('nav button').forEach((t,n)=>t.disabled=S.findIndex(x=>x.item===n+1)>m)}
 function heard(){if(!cur[0])return;const id=cur[0].split('/').pop().replace('.mp3','');if(!st.heard.includes(id)){st.heard.push(id);save()}lock()}
 /* audio */
@@ -205,8 +206,8 @@ function result(){const s=S[st.i],n=Object.keys(st.ans).length,good=Q.filter(q=>
  if(n<Q.length){const f=S.findIndex(q=>q.type==='quiz'&&st.ans[q.id]===undefined);h+=`<p style="font-size:20px;margin-bottom:20px">${n} réponse(s) sur ${Q.length}. Répondez à toutes les questions pour obtenir votre score.</p><button class="btn" id="go">Reprendre le quiz</button>`;main.innerHTML=h;$('#go').onclick=()=>go(f);return}
  const ok=pc>=80;if(ok||!done){set('cmi.core.score.min',0);set('cmi.core.score.max',100);set('cmi.core.score.raw',pc);set('cmi.core.lesson_status',ok?'passed':'failed');if(ok)done=true;commit()}
  const by={};Q.forEach(q=>{const r=q.rub.split('· ')[1];by[r]=by[r]||[0,0];by[r][1]++;if(st.ans[q.id]===q.ok)by[r][0]++});
- h+=`<div class="score" style="color:${ok?'#3d8f22':'#E42D2C'}">${pc} %</div><p style="font-size:21px;margin-bottom:16px">${good} / ${Q.length} · ${ok?'Module validé, bravo !':'Seuil de 80 % non atteint : revoyez les chapitres et recommencez.'}</p><ul style="width:520px">${Object.entries(by).map(([r,v])=>`<li>${r} : ${v[0]} / ${v[1]}</li>`).join('')}</ul><button class="btn" id="again">Refaire le quiz</button>`;
+ h+=`<div class="score" style="color:${ok?'#3d8f22':'#E42D2C'}">${pc} %</div><p style="font-size:21px;margin-bottom:16px">${good} / ${Q.length} · ${ok?'Module validé, bravo !':'Seuil de 80 % non atteint : revoyez les chapitres et recommencez.'}</p><ul style="width:520px">${Object.entries(by).map(([r,v])=>`<li>${r} : ${v[0]} / ${v[1]}</li>`).join('')}</ul><button class="btn" id="again">Refaire le quiz</button><div class="dl"><h2>Vos fiches de synthèse</h2><p>À télécharger et à garder sous la main en magasin.</p><a class="btn" href="fiches/Fiche_Defroisseur_AirStretch.pdf" download="Fiche_Defroisseur_AirStretch.pdf" target="_blank" rel="noopener">⬇ Défroisseur AirStretch (PDF)</a><a class="btn" href="fiches/Fiche_Centrales_vapeur.pdf" download="Fiche_Centrales_vapeur.pdf" target="_blank" rel="noopener">⬇ Centrales vapeur (PDF)</a></div>`;
  main.innerHTML=h;$('#again').onclick=()=>{st.ans={};go(S.findIndex(q=>q.type==='quiz'))}}
-$('#prev').onclick=()=>go(st.i-1);$('#next').onclick=()=>go(st.i+1);
+$('#prev').onclick=()=>go(st.i-1);$('#next').onclick=()=>{if(S[st.i].type==='result'){const u='https://myacademy.academie-fnacdarty.com/Directory/Home.aspx?idPageData=22';try{save();commit()}catch(e){}try{(window.top||window).location.href=u}catch(e){window.open(u,'_blank')}return}go(st.i+1)};
 go(st.i||0);
 </script></body></html>
